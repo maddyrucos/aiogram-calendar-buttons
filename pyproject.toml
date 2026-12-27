@@ -1,0 +1,43 @@
+[project]
+name = "maddyrucos-aiogram-calendar"
+version = "0.1.0"
+description = "Typed, configurable inline date-picker calendar for aiogram 3"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Igor"}]
+keywords = ["aiogram", "telegram", "calendar", "datepicker", "inline-keyboard"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+dependencies = ["aiogram>=3.32,<4", "pydantic>=2,<3"]
+
+[project.urls]
+Homepage = "https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2"
+Repository = "https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2"
+Issues = "https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/issues"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11", "build>=1.2", "twine>=6,<7"]
+
+[build-system]
+requires = ["uv_build>=0.11.19,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "maddyrucos_aiogram_calendar"
+source-include = ["tests/*.py", "docs/*.md", "openspec/**", "AGENTS.md", "uv.lock"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
