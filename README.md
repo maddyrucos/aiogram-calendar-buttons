@@ -1,4 +1,4 @@
-# maddyrucos-aiogram-calendar
+# aiogram-calendar-buttons
 
 [English](#english) · [Русский](#русский) · [Publishing / Публикация](https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/blob/main/docs/publishing.md)
 
@@ -7,8 +7,8 @@ rewritten from `calendar_inline_keyboard_aiogram2`. It has no database, FSM,
 network startup, scheduler or bot credentials of its own. You control your bot,
 availability rules and what a selected date means.
 
-**Status:** source distribution and wheel for `0.1.0`; not yet published on PyPI.
-Distribution name is provisional until the maintainer publishes it. Python
+**Status:** source distribution and wheel for the first `aiogram-calendar-buttons`
+release, `0.1.0`; publication under this new name is a separate maintainer step. Python
 3.11+, aiogram `>=3.32,<4` (current 3.34.0 tested). MIT license.
 
 ## English
@@ -34,10 +34,10 @@ uv sync --locked
 uv run --locked pytest
 ```
 
-Once maintainers explicitly publish the package (not currently available):
+After maintainers publish the new distribution on PyPI:
 
 ```sh
-python -m pip install maddyrucos-aiogram-calendar
+python -m pip install aiogram-calendar-buttons
 ```
 
 ### Quick example: fixed calendar context
@@ -48,7 +48,7 @@ from datetime import date
 from aiogram import Dispatcher, Router
 from aiogram.filters import Command
 from aiogram.types import CallbackQuery, Message
-from maddyrucos_aiogram_calendar import InlineCalendar
+from aiogram_calendar_buttons import InlineCalendar
 
 # Shared demo context only. For a personal booking use the state-bound pattern below.
 calendar = InlineCalendar(
@@ -103,7 +103,7 @@ user:
 ```python
 from aiogram import F, Router
 from aiogram.types import CallbackQuery, Message
-from maddyrucos_aiogram_calendar import CalendarCallback, CalendarOutcome, InlineCalendar
+from aiogram_calendar_buttons import CalendarCallback, CalendarOutcome, InlineCalendar
 
 router = Router()
 
@@ -152,7 +152,7 @@ first, pass a snapshot of disabled dates/predicate, then recheck on selection.
 ### API overview
 
 ```python
-from maddyrucos_aiogram_calendar import (
+from aiogram_calendar_buttons import (
     CalendarAction, CalendarCallback, CalendarLocale, CalendarOutcome,
     CalendarResult, InlineCalendar, EN, RU, generate_calendar, get_month,
 )
@@ -179,11 +179,21 @@ aiogram 3 filters, e.g. `CalendarCallback.filter(F.scope == "booking")`.
 Raw format is an implementation contract for the current version; favor the
 public factory and inspect `CalendarResult` rather than splitting strings.
 
+### Migrate from the first package name
+
+The original Python distribution `maddyrucos-aiogram-calendar==0.1.0` used
+`maddyrucos_aiogram_calendar` as its import. The project is now
+`aiogram-calendar-buttons`, with import `aiogram_calendar_buttons`. Update
+your dependency and imports. These are separate PyPI projects: the old release
+is not overwritten, and the new name starts with its own `0.1.0`. The date picker
+API and callback wire format remain unchanged. After verifying the migration,
+remove the old dependency only if nothing else in your project uses it.
+
 ### Migrate from aiogram 2
 
 | Before | Now |
 |---|---|
-| `from inline_calendar import generate_calendar` | `from maddyrucos_aiogram_calendar import generate_calendar` |
+| `from inline_calendar import generate_calendar` | `from aiogram_calendar_buttons import generate_calendar` |
 | `generate_calendar(year, month, lang)` | Same render-only signature, optional keyword configuration |
 | `InlineKeyboardMarkup(row_width=7).insert(...).row()` | `InlineKeyboardMarkup(inline_keyboard=[...])` generated internally |
 | `day_...`, `next_...`, `prev_...`, `dummy` | Typed namespaced callbacks + `InlineCalendar.resolve/handle_callback` |
@@ -222,14 +232,14 @@ uv sync --locked
 uv run --locked pytest
 ```
 
-После фактической публикации будет доступно `pip install maddyrucos-aiogram-calendar`.
-Сейчас версия `0.1.0` подготовлена, но не загружена на PyPI.
+После публикации под новым именем будет доступно `pip install aiogram-calendar-buttons`.
+Версия `0.1.0` для нового distribution подготовлена; публикация остаётся отдельным шагом.
 
 Минимальный вариант, если вам нужно только отображение:
 
 ```python
 from datetime import date
-from maddyrucos_aiogram_calendar import InlineCalendar, generate_calendar
+from aiogram_calendar_buttons import InlineCalendar, generate_calendar
 
 markup = generate_calendar(2026, 5, lang="ru")
 calendar = InlineCalendar(
@@ -287,11 +297,19 @@ NOOP, INVALID, UNAUTHORIZED, UNAVAILABLE. Незнакомые namespace не п
 `create_router`; ошибки Telegram, кроме «message is not modified», передаются
 вызывающему приложению.
 
+### Миграция с первого имени пакета
+
+Предыдущий distribution `maddyrucos-aiogram-calendar==0.1.0` импортировался как
+`maddyrucos_aiogram_calendar`. Теперь зависимость — `aiogram-calendar-buttons`,
+импорт — `aiogram_calendar_buttons`. Замените имя в зависимостях и импортах.
+API и формат callback не изменились; версия `0.1.0` начинается заново для нового
+имени PyPI. Старый проект и его релиз не перезаписываются.
+
 ### Миграция
 
 Из старого `inline_calendar.py` перенесены `get_month()` и `generate_calendar()`
 как публичные функции, но импортировать их теперь нужно из
-`maddyrucos_aiogram_calendar`. В aiogram 3 разметка задаётся списком строк,
+`aiogram_calendar_buttons`. В aiogram 3 разметка задаётся списком строк,
 а не `markup.insert()/row()`. Старые `day_...`, `prev_...`, `next_...`, `dummy`
 заменены typed callback; старые сообщения с клавиатурами нужно обновить.
 `old.py` зависел от неизвестной бизнес-БД; вместо него передавайте правила
@@ -303,13 +321,14 @@ NOOP, INVALID, UNAUTHORIZED, UNAVAILABLE. Незнакомые namespace не п
 uv sync --locked
 uv run --locked ruff check src tests
 uv run --locked pytest
-uv run --locked python -m build --outdir dist
-uv run --locked twine check --strict dist/*
+RELEASE_DIST=$(mktemp -d)
+uv run --locked python -m build --outdir "$RELEASE_DIST"
+uv run --locked twine check --strict "$RELEASE_DIST"/*
 ```
 
 Тесты работают без токена и без внешнего Telegram API; для Router используется
 aiogram Dispatcher и фиктивная session. Для публикации нужен отдельный осознанный
-шаг владельца. Подробное руководство TestPyPI → PyPI и Trusted Publishing:
+шаг владельца. Подробное руководство по прямой публикации на PyPI, необязательному TestPyPI и Trusted Publishing:
 [docs/publishing.md](https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/blob/main/docs/publishing.md). Спеки: [inline calendar](https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/blob/main/openspec/specs/inline-calendar/spec.md).
 
 [MIT License](LICENSE)

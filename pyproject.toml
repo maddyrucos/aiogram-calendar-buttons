@@ -1,5 +1,5 @@
 [project]
-name = "maddyrucos-aiogram-calendar"
+name = "aiogram-calendar-buttons"
 version = "0.1.0"
 description = "Typed, configurable inline date-picker calendar for aiogram 3"
 readme = "README.md"
@@ -33,7 +33,7 @@ requires = ["uv_build>=0.11.19,<0.12"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
-module-name = "maddyrucos_aiogram_calendar"
+module-name = "aiogram_calendar_buttons"
 source-include = ["tests/*.py", "docs/*.md", "openspec/**", "AGENTS.md", "uv.lock"]
 
 [tool.ruff]

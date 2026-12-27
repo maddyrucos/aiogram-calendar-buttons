@@ -57,6 +57,9 @@ webhook, storage or business workflow on import or construction.
   owned-scope callbacks are answered once, and unrelated callbacks remain available.
 
 ## Requirement: Distributable typed Python package
+The distribution SHALL be named `aiogram-calendar-buttons`, import package
+`aiogram_calendar_buttons`. The new distribution SHALL start at version 0.1.0;
+previously published releases under a different name SHALL NOT be overwritten.
 The package SHALL retain the existing MIT license, expose typed `src` API and
 `py.typed`, use pyproject dependency/metadata compatible with supported aiogram
 3 and Python 3.11+, and provide bilingual usage/migration/publishing instructions.

@@ -7,7 +7,7 @@ from aiogram.exceptions import TelegramBadRequest
 from aiogram.methods import AnswerCallbackQuery, EditMessageReplyMarkup
 from aiogram.types import CallbackQuery, Chat, InaccessibleMessage, Message, Update, User
 
-from maddyrucos_aiogram_calendar import (
+from aiogram_calendar_buttons import (
     CalendarAction,
     CalendarCallback,
     CalendarOutcome,

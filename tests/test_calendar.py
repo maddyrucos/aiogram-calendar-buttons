@@ -4,7 +4,7 @@ from datetime import date, datetime
 import pytest
 from aiogram.types import InlineKeyboardMarkup
 
-from maddyrucos_aiogram_calendar import (
+from aiogram_calendar_buttons import (
     EN,
     RU,
     CalendarAction,
