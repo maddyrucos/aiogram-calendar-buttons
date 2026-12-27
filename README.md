@@ -1,6 +1,6 @@
 # aiogram-calendar-buttons
 
-[English](#english) · [Русский](#русский) · [Publishing / Публикация](https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/blob/main/docs/publishing.md)
+[English](#english) · [Русский](#русский) · [Publishing / Публикация](https://github.com/maddyrucos/aiogram-calendar-buttons/blob/main/docs/publishing.md)
 
 Typed inline date picker for [aiogram 3](https://docs.aiogram.dev/en/latest/),
 rewritten from `calendar_inline_keyboard_aiogram2`. It has no database, FSM,
@@ -329,6 +329,6 @@ uv run --locked twine check --strict "$RELEASE_DIST"/*
 Тесты работают без токена и без внешнего Telegram API; для Router используется
 aiogram Dispatcher и фиктивная session. Для публикации нужен отдельный осознанный
 шаг владельца. Подробное руководство по прямой публикации на PyPI, необязательному TestPyPI и Trusted Publishing:
-[docs/publishing.md](https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/blob/main/docs/publishing.md). Спеки: [inline calendar](https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/blob/main/openspec/specs/inline-calendar/spec.md).
+[docs/publishing.md](https://github.com/maddyrucos/aiogram-calendar-buttons/blob/main/docs/publishing.md). Спеки: [inline calendar](https://github.com/maddyrucos/aiogram-calendar-buttons/blob/main/openspec/specs/inline-calendar/spec.md).
 
 [MIT License](LICENSE)

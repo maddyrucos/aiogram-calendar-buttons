@@ -138,7 +138,7 @@ OIDC не требует постоянного PyPI токена в GitHub. Д�
 создать [pending publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/),
 для зарегистрированного проекта — обычный publisher. Настройте точное имя
 `aiogram-calendar-buttons`, owner `maddyrucos`, репозиторий
-`calendar_inline_keyboard_aiogram2`, выбранный файл workflow (например
+`aiogram-calendar-buttons`, выбранный файл workflow (например
 `release.yml`) и защищённое GitHub environment `pypi`. Pending publisher не
 резервирует имя до успешной публикации. Настройте ручное подтверждение и
 ограничения веток/тегов выпуска; workflow build/test не должен иметь OIDC

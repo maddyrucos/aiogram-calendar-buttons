@@ -21,9 +21,9 @@ classifiers = [
 dependencies = ["aiogram>=3.32,<4", "pydantic>=2,<3"]
 
 [project.urls]
-Homepage = "https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2"
-Repository = "https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2"
-Issues = "https://github.com/maddyrucos/calendar_inline_keyboard_aiogram2/issues"
+Homepage = "https://github.com/maddyrucos/aiogram-calendar-buttons"
+Repository = "https://github.com/maddyrucos/aiogram-calendar-buttons"
+Issues = "https://github.com/maddyrucos/aiogram-calendar-buttons/issues"
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "ruff>=0.11", "build>=1.2", "twine>=6,<7"]
